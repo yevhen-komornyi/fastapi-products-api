@@ -57,10 +57,10 @@ def update_product(product_id: int, update: ProductUpdate):
 
 @router.delete("/products/{product_id}")
 def delete_product(product_id: int):
-        result = delete_product_in_db(product_id)
-        if not result:
-            raise HTTPException(
-                status_code=404,
-                detail= "Product not found"
-            )
-        return {"message": "Product deleted successfully"}
+    result = delete_product_in_db(product_id)
+    if not result:
+        raise HTTPException(
+            status_code=404,
+            detail="Product not found"
+        )
+    return {"message": "Product deleted successfully"}
